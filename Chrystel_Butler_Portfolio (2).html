@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chrystel Butler — Program Manager Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0c0e;--bg2:#13131a;--bg3:#1a1a24;
+  --line:rgba(255,255,255,.08);--text:#e8e4dc;--muted:#8b8680;
+  --accent:#c9a96e;--accent2:#7b9ea6;--white:#f5f2ed;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:rgba(12,12,14,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:var(--serif);font-size:1.1rem;font-weight:300;letter-spacing:.04em;color:var(--white)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:.74rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 75% 40%,rgba(201,169,110,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 70%,rgba(123,158,166,.06) 0%,transparent 60%)}
+.hero-grid{position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.3) 40%,transparent 100%)}
+.hero-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;position:relative;z-index:1;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-name{font-family:var(--serif);font-size:clamp(3.5rem,8vw,7.5rem);font-weight:300;line-height:.95;letter-spacing:-.01em;color:var(--white);position:relative;z-index:1;opacity:0;animation:fadeUp .9s .35s forwards}
+.hero-name em{font-style:italic;color:var(--accent)}
+.hero-sub{margin-top:28px;font-size:1.05rem;font-weight:300;color:var(--muted);max-width:520px;line-height:1.7;position:relative;z-index:1;opacity:0;animation:fadeUp .9s .5s forwards}
+.hero-meta{margin-top:48px;display:flex;gap:40px;position:relative;z-index:1;opacity:0;animation:fadeUp .9s .65s forwards}
+.hero-stat{display:flex;flex-direction:column;gap:4px}
+.hero-stat-num{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--white);line-height:1}
+.hero-stat-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero-scroll{position:absolute;bottom:36px;right:48px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:0;animation:fadeUp 1s 1s forwards}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s ease-in-out infinite}
+
+/* SECTIONS */
+section{padding:100px 48px}
+.section-label{font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:16px}
+.section-intro{font-size:1rem;font-weight:300;color:var(--muted);max-width:560px;line-height:1.75}
+
+/* ABOUT */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:56px;align-items:start}
+.about-text{font-size:1.05rem;font-weight:300;color:var(--text);line-height:1.85}
+.about-text p+p{margin-top:18px}
+.skill-item{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.skill-item:first-child{border-top:1px solid var(--line)}
+.skill-name{color:var(--text);font-weight:400}
+.skill-tags{display:flex;gap:6px}
+.tag{font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:2px;border:1px solid rgba(201,169,110,.25);color:var(--accent)}
+.tag.blue{border-color:rgba(123,158,166,.3);color:var(--accent2)}
+
+/* TOOLS */
+.tools-strip{background:var(--bg3);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 48px;display:flex;align-items:center;gap:48px}
+.tools-label{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.tools-list{display:flex;gap:28px;flex-wrap:wrap;list-style:none}
+.tools-list li{font-size:.82rem;font-weight:500;color:var(--muted);letter-spacing:.05em;cursor:default;transition:color .2s}
+.tools-list li:hover{color:var(--accent)}
+
+/* CASE STUDIES */
+#work{background:var(--bg)}
+.work-header{margin-bottom:64px}
+.case-study{border:1px solid var(--line);border-radius:4px;margin-bottom:2px;overflow:hidden;transition:border-color .3s}
+.case-study:hover{border-color:rgba(201,169,110,.2)}
+.case-study.open{border-color:rgba(201,169,110,.3)}
+.cs-header{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:32px;padding:36px 40px;cursor:pointer;background:var(--bg2);transition:background .2s;user-select:none}
+.cs-header:hover,.case-study.open .cs-header{background:var(--bg3)}
+.cs-num{font-family:var(--serif);font-size:2.5rem;font-weight:300;color:var(--line);line-height:1;transition:color .3s}
+.case-study.open .cs-num,.case-study:hover .cs-num{color:var(--accent)}
+.cs-meta{display:flex;flex-direction:column;gap:6px}
+.cs-company{font-family:var(--serif);font-size:1.6rem;font-weight:300;color:var(--white);letter-spacing:-.01em}
+.cs-tagline{font-size:.82rem;font-weight:300;color:var(--muted)}
+.cs-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.cs-dates{font-size:.75rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.cs-toggle{width:32px;height:32px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:1.2rem;transition:all .3s;flex-shrink:0}
+.case-study.open .cs-toggle{background:var(--accent);border-color:var(--accent);color:var(--bg);transform:rotate(45deg)}
+.cs-body{display:none;padding:0 40px 52px;background:var(--bg2)}
+.case-study.open .cs-body{display:block}
+.cs-divider{height:1px;background:var(--line);margin-bottom:36px}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px}
+.cs-full{grid-column:1/-1}
+.cs-block-label{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.cs-block-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.cs-block-text{font-size:.9rem;font-weight:300;color:var(--text);line-height:1.8}
+.cs-outcomes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:8px}
+.outcome-card{background:var(--bg3);border:1px solid var(--line);border-radius:3px;padding:20px}
+.outcome-num{font-family:var(--serif);font-size:2rem;font-weight:300;color:var(--accent);line-height:1;display:block;margin-bottom:6px}
+.outcome-desc{font-size:.78rem;color:var(--muted);line-height:1.5}
+.cs-steps{display:flex;flex-direction:column;margin-top:4px}
+.cs-step{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cs-step:last-child{border-bottom:none}
+.cs-step-num{font-family:var(--serif);font-size:.9rem;color:var(--accent);font-weight:300;flex-shrink:0;width:20px;margin-top:2px}
+.cs-step-content{font-size:.88rem;color:var(--text);line-height:1.65;font-weight:300}
+.cs-step-title{font-weight:500;color:var(--white);margin-bottom:3px;font-size:.88rem}
+.challenge-list{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.challenge-item{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;color:var(--text);line-height:1.65;font-weight:300}
+.challenge-dot{width:5px;height:5px;border-radius:50%;background:var(--accent2);flex-shrink:0;margin-top:8px}
+
+/* ── VISUAL SYSTEM ──────────────────────────────── */
+.cs-visual-wrap{margin-bottom:44px}
+
+/* Work context block */
+.visual-context{background:var(--bg3);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;padding:20px 24px;margin-bottom:20px}
+.visual-context-title{font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.visual-context-text{font-size:.88rem;font-weight:300;color:var(--text);line-height:1.75}
+.visual-context-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.v-tag{font-size:.65rem;font-weight:500;letter-spacing:.06em;padding:3px 10px;border-radius:2px;background:rgba(201,169,110,.07);border:1px solid rgba(201,169,110,.18);color:var(--accent)}
+.v-tag.b{background:rgba(123,158,166,.07);border-color:rgba(123,158,166,.2);color:var(--accent2)}
+
+/* Browser chrome frame */
+.browser-frame{background:#1a1a26;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 48px rgba(0,0,0,.6)}
+.browser-bar{background:#242434;padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.browser-dots-row{display:flex;gap:5px}
+.browser-dot{width:10px;height:10px;border-radius:50%}
+.browser-urlbar{flex:1;background:rgba(0,0,0,.28);border-radius:5px;padding:5px 12px;font-size:.68rem;color:rgba(255,255,255,.3);font-family:var(--sans);display:flex;align-items:center;gap:6px}
+.browser-lock{font-size:.6rem;opacity:.5}
+
+/* Photo grid layouts */
+.photo-hero{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.photo-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.photo-grid-3{display:grid;grid-template-columns:2fr 1fr;gap:3px}
+.photo-grid-3-inner{display:flex;flex-direction:column;gap:3px}
+.photo-grid-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px}
+.photo-cell{overflow:hidden;aspect-ratio:1/1}
+.photo-cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.photo-cell:hover img{transform:scale(1.04)}
+.photo-wide{overflow:hidden}
+.photo-wide img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Page content overlay strips */
+.page-strip{padding:10px 16px;background:#fff;display:flex;align-items:center;gap:10px;border-bottom:1px solid #f0f0f0;font-family:sans-serif}
+.page-strip-dark{background:#1d1d1f}
+
+/* Visual caption */
+.visual-caption{font-size:.68rem;color:rgba(139,134,128,.45);text-align:center;margin-top:10px;font-style:italic;letter-spacing:.04em}
+
+/* Wayback iframe */
+.wayback-iframe-wrap{position:relative;border-radius:0 0 8px 8px;overflow:hidden;background:#1a1a26}
+.wayback-iframe-wrap iframe{width:100%;height:520px;border:none;display:block;transform-origin:top left}
+.wayback-note{background:var(--bg3);border-top:1px solid var(--line);padding:10px 16px;font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.wayback-note span{color:var(--accent);font-weight:500}
+
+/* Side-by-side photos */
+.visual-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:0}
+.visual-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+
+/* Labeled screenshot panel */
+.screenshot-panel{position:relative}
+.screenshot-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent);padding:16px 14px 10px;font-size:.72rem;font-weight:500;color:rgba(255,255,255,.75);letter-spacing:.06em;text-transform:uppercase}
+
+/* CONTACT */
+#contact{background:var(--bg2);text-align:center;padding:120px 48px}
+.contact-cta{font-family:var(--serif);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;color:var(--white);line-height:1.05;margin-bottom:24px}
+.contact-cta em{font-style:italic;color:var(--accent)}
+.contact-sub{font-size:.95rem;font-weight:300;color:var(--muted);margin-bottom:48px;max-width:420px;margin-left:auto;margin-right:auto;line-height:1.7}
+.contact-email{display:inline-block;font-family:var(--serif);font-size:1.25rem;font-weight:300;color:var(--accent);letter-spacing:.02em;text-decoration:none;border-bottom:1px solid rgba(201,169,110,.35);padding-bottom:4px;transition:border-color .2s}
+.contact-email:hover{border-color:var(--accent)}
+footer{background:var(--bg);border-top:1px solid var(--line);padding:28px 48px;display:flex;justify-content:space-between;align-items:center}
+.footer-name{font-family:var(--serif);font-size:.95rem;font-weight:300;color:var(--muted)}
+.footer-note{font-size:.72rem;color:rgba(139,134,128,.4);letter-spacing:.06em}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scrollPulse{0%,100%{opacity:.4}50%{opacity:1}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  nav{padding:16px 24px}.nav-links{display:none}
+  section{padding:72px 24px}.hero{padding:0 24px 64px}
+  .about-grid,.cs-grid{grid-template-columns:1fr}
+  .cs-header{grid-template-columns:48px 1fr auto;gap:16px;padding:24px}
+  .cs-body{padding:0 20px 36px}
+  .visual-split,.visual-3col{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:8px;text-align:center}
+  .tools-strip{padding:24px;flex-direction:column;align-items:flex-start;gap:16px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Chrystel Butler — PM Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Case Studies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <p class="hero-eyebrow">Program Manager · Design Operations · UX Delivery</p>
+  <h1 class="hero-name">Chrystel <em>Butler</em></h1>
+  <p class="hero-sub">Building the systems that let great design happen — at scale, with clarity, and without the chaos.</p>
+  <div class="hero-meta">
+    <div class="hero-stat"><span class="hero-stat-num">12+</span><span class="hero-stat-label">Years Experience</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">5</span><span class="hero-stat-label">Enterprise Companies</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">50+</span><span class="hero-stat-label">Programs Managed</span></div>
+  </div>
+  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<div class="tools-strip">
+  <span class="tools-label">Tools</span>
+  <ul class="tools-list">
+    <li>Asana</li><li>Figma</li><li>Jira</li><li>Confluence</li>
+    <li>Airtable</li><li>Miro</li><li>Monday.com</li><li>Smartsheet</li>
+    <li>Notion</li><li>Slack</li><li>Google Workspace</li>
+  </ul>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-title reveal">The person behind<br>the programs</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I've spent 12+ years inside design and product organizations at companies like Airbnb, Amazon, and Apple — not just managing timelines, but building the infrastructure that makes design work sustainable at scale.</p>
+      <p>I come from a background that blends legal training with hands-on digital operations, which means I'm equally comfortable navigating ambiguous organizational problems as I am aligning stakeholders and shipping clean process improvements.</p>
+      <p>My focus is on the gap between strategy and execution: the intake processes that never got built, the handoff workflows that create rework, the portfolio visibility that leadership keeps asking for. I find those gaps and close them.</p>
+    </div>
+    <div class="reveal">
+      <div class="skill-item"><span class="skill-name">Cross-Functional Program Management</span><span class="skill-tags"><span class="tag">Core</span></span></div>
+      <div class="skill-item"><span class="skill-name">Design Operations & UX Workflow</span><span class="skill-tags"><span class="tag">Core</span></span></div>
+      <div class="skill-item"><span class="skill-name">Executive Stakeholder Engagement</span><span class="skill-tags"><span class="tag">Core</span></span></div>
+      <div class="skill-item"><span class="skill-name">Intake & Roadmap Prioritization</span><span class="skill-tags"><span class="tag blue">Process</span></span></div>
+      <div class="skill-item"><span class="skill-name">Design-to-Engineering Handoff</span><span class="skill-tags"><span class="tag blue">Process</span></span></div>
+      <div class="skill-item"><span class="skill-name">Tool Implementation & Adoption</span><span class="skill-tags"><span class="tag blue">Process</span></span></div>
+      <div class="skill-item"><span class="skill-name">Portfolio Planning & Resourcing</span><span class="skill-tags"><span class="tag">Core</span></span></div>
+      <div class="skill-item"><span class="skill-name">Change Management & Coaching</span><span class="skill-tags"><span class="tag blue">Process</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header">
+    <p class="section-label reveal">Case Studies</p>
+    <h2 class="section-title reveal">Programs built.<br>Problems solved.</h2>
+    <p class="section-intro reveal">Each case study includes real product visuals from the surfaces I managed, an explanation of the specific work done, and measurable outcomes.</p>
+  </div>
+
+  <!-- ═══════════════════════════════
+       01 · AIRBNB
+  ═══════════════════════════════════ -->
+  <div class="case-study reveal" id="cs-airbnb">
+    <div class="cs-header" onclick="toggleCS('cs-airbnb')">
+      <span class="cs-num">01</span>
+      <div class="cs-meta">
+        <span class="cs-company">Airbnb</span>
+        <span class="cs-tagline">Experiences & Services · Design Program Infrastructure · AI Workflow</span>
+      </div>
+      <div class="cs-right">
+        <span class="cs-dates">Feb 2024 – Present</span>
+        <div class="cs-toggle">+</div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-divider"></div>
+
+      <!-- VISUAL -->
+      <div class="cs-visual-wrap">
+        <div class="visual-context">
+          <div class="visual-context-title">Product Surface I Managed</div>
+          <div class="visual-context-text">
+            I managed the design program for Airbnb's <strong style="color:var(--white)">Experiences & Services</strong> expansion — the product that lets hosts offer hiking tours, cooking classes, photography sessions, and curated services alongside traditional stays. Shown below are real images from the live Experiences listing I coordinated design work around. My role covered the full UX program lifecycle: coordinating UX research, design, content, and engineering across web and mobile. Specific work included redesigning the host onboarding flow for new service types, managing the approval workflow for new Experience category launches, implementing Asana across 8+ concurrent design workstreams, and standing up an AI-assisted concepting workflow.
+          </div>
+          <div class="visual-context-tags">
+            <span class="v-tag">Experiences UX</span><span class="v-tag">Services Launch</span>
+            <span class="v-tag b">Asana Implementation</span><span class="v-tag b">AI Design Workflow</span>
+            <span class="v-tag">Approval Process Redesign</span><span class="v-tag b">Host Onboarding</span>
+          </div>
+        </div>
+
+        <!-- REAL Airbnb experience photos from live CDN -->
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots-row">
+              <div class="browser-dot" style="background:#ff5f57"></div>
+              <div class="browser-dot" style="background:#febc2e"></div>
+              <div class="browser-dot" style="background:#28c840"></div>
+            </div>
+            <div class="browser-urlbar">
+              <span class="browser-lock">🔒</span>
+              airbnb.com/experiences/82265 — Hike Runyon Canyon with Rescue Dogs · ★4.96 · 2,816 reviews
+            </div>
+          </div>
+          <!-- Hero + grid of real photos -->
+          <div>
+            <div style="position:relative">
+              <img src="https://a0.muscache.com/im/pictures/Mt/MtTemplate-82265/original/21dac403-0c19-4499-b184-6eb5a7935e17.jpeg?im_w=1200" alt="Airbnb Experience hero" style="width:100%;height:320px;object-fit:cover;display:block">
+              <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.55));display:flex;flex-direction:column;justify-content:flex-end;padding:20px 24px">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+                  <span style="background:#FF385C;color:white;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;font-family:sans-serif">Experiences</span>
+                  <span style="background:rgba(255,255,255,.15);backdrop-filter:blur(8px);color:white;font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;font-family:sans-serif">★ 4.96 · 2,816 reviews</span>
+                </div>
+                <div style="color:white;font-size:18px;font-weight:700;font-family:sans-serif;line-height:1.2;text-shadow:0 1px 4px rgba(0,0,0,.4)">Hike Runyon Canyon with rescue dogs</div>
+                <div style="color:rgba(255,255,255,.8);font-size:11px;font-family:sans-serif;margin-top:4px">Los Angeles · Outdoors · 2 hours · From $39/guest</div>
+              </div>
+            </div>
+            <!-- 4-photo grid of real experience step images -->
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:2px;background:#111">
+              <div class="screenshot-panel" style="aspect-ratio:4/3;overflow:hidden">
+                <img src="https://a0.muscache.com/im/pictures/Mt/MtTemplate-82265/original/976875ea-2ae0-417c-b679-cdf562e253d2.jpeg?im_w=720" alt="Meet your hiking buddy" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div class="screenshot-label">Meet your hiking buddy</div>
+              </div>
+              <div class="screenshot-panel" style="aspect-ratio:4/3;overflow:hidden">
+                <img src="https://a0.muscache.com/im/pictures/Mt/MtTemplate-82265/original/3ee4d1e2-1c4a-4d04-8b34-f4103754d992.jpeg?im_w=720" alt="Hit the star-studded trail" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div class="screenshot-label">Hit the trail</div>
+              </div>
+              <div class="screenshot-panel" style="aspect-ratio:4/3;overflow:hidden">
+                <img src="https://a0.muscache.com/im/pictures/Mt/MtTemplate-82265/original/17516096-0efd-49e0-b8f6-787479e1d2fd.jpeg?im_w=720" alt="Take in Hollywood views" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div class="screenshot-label">Hollywood views</div>
+              </div>
+              <div class="screenshot-panel" style="aspect-ratio:4/3;overflow:hidden">
+                <img src="https://a0.muscache.com/im/pictures/Mt/MtTemplate-82265/original/f52f56d2-07bf-46a8-b366-fec874684bfa.jpeg?im_w=720" alt="Spread the word on socials" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div class="screenshot-label">Share the story</div>
+              </div>
+            </div>
+            <!-- Bottom strip: more experience images -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#111">
+              <div class="screenshot-panel" style="aspect-ratio:16/6;overflow:hidden">
+                <img src="https://a0.muscache.com/im/pictures/Mt/MtTemplate-82265/original/8510d35c-a921-4c06-a2bd-98088954df52.jpeg?im_w=720" alt="Socialize the dogs" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div class="screenshot-label">Socialize the rescue dogs</div>
+              </div>
+              <div class="screenshot-panel" style="aspect-ratio:16/6;overflow:hidden">
+                <img src="https://a0.muscache.com/im/pictures/Mt/MtTemplate-82265/original/deb165e3-88c3-472c-91d1-4431d6f026f2.jpeg?im_w=720" alt="Return with a difference made" style="width:100%;height:100%;object-fit:cover;display:block">
+                <div class="screenshot-label">Return with a difference made</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="visual-caption">Real product images from airbnb.com/experiences/82265 — Hike Runyon Canyon with Rescue Dogs · Experience type representative of the Experiences & Services UX program managed</p>
+      </div>
+
+      <div class="cs-grid">
+        <div>
+          <p class="cs-block-label">The Problem</p>
+          <p class="cs-block-text">When I joined, the design program management function was newly forming around Airbnb's Experiences and Services expansion. There was no standard intake process, no centralized portfolio visibility, and an informal approval workflow creating bottlenecks across every initiative. Designers were chasing status rather than designing.</p>
+        </div>
+        <div>
+          <p class="cs-block-label">My Approach</p>
+          <p class="cs-block-text">I mapped how work moved through the org, found where decisions stalled, and built program infrastructure from scratch: structured intake, centralized portfolio view, redesigned approval workflow, and an AI-assisted design workflow. I also coordinated the design workstream for the new Services category launch across web and mobile.</p>
+        </div>
+        <div class="cs-full">
+          <p class="cs-block-label">Framework & Process</p>
+          <div class="cs-steps">
+            <div class="cs-step"><span class="cs-step-num">1</span><div class="cs-step-content"><div class="cs-step-title">Asana Implementation</div>Built Asana as the team's operating system — templates, capacity dashboards, intake forms, and portfolio-level rollups replacing scattered Slack threads and spreadsheets.</div></div>
+            <div class="cs-step"><span class="cs-step-num">2</span><div class="cs-step-content"><div class="cs-step-title">Approval Process Redesign</div>Restructured the design approval workflow with clear decision owners, defined criteria at each gate, and an escalation path — cutting approval delays across all active programs.</div></div>
+            <div class="cs-step"><span class="cs-step-num">3</span><div class="cs-step-content"><div class="cs-step-title">AI Design Workflow</div>Implemented an AI-assisted workflow integrating generative AI into the ideation phase. Designers moved from brief to review-ready concepts faster, reducing early-stage concepting time.</div></div>
+            <div class="cs-step"><span class="cs-step-num">4</span><div class="cs-step-content"><div class="cs-step-title">Executive Visibility</div>Built a quarterly portfolio review cadence with VP-level stakeholders, providing consistent visibility into design capacity, priorities, and risks without ad hoc check-ins.</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Stakeholder Challenges</p>
+          <div class="challenge-list">
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Gaining buy-in for a structured approval process from design leads used to informal, relationship-based reviews</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Driving Asana adoption when Slack, email, and spreadsheets were deeply entrenched habits</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Navigating competing priorities across 3 concurrent platform redesigns each with their own stakeholder group</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Outcomes</p>
+          <div class="cs-outcomes">
+            <div class="outcome-card"><span class="outcome-num">60%</span><span class="outcome-desc">Reduction in ad hoc leadership status requests</span></div>
+            <div class="outcome-card"><span class="outcome-num">↓</span><span class="outcome-desc">Approval delays cut after workflow redesign</span></div>
+            <div class="outcome-card"><span class="outcome-num">↑</span><span class="outcome-desc">Faster concepting with AI-assisted workflow</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       02 · AMAZON
+  ═══════════════════════════════════ -->
+  <div class="case-study reveal" id="cs-amazon">
+    <div class="cs-header" onclick="toggleCS('cs-amazon')">
+      <span class="cs-num">02</span>
+      <div class="cs-meta">
+        <span class="cs-company">Amazon</span>
+        <span class="cs-tagline">Prime Membership UX Customer Journey · Intake & Roadmap · Asana Rollout</span>
+      </div>
+      <div class="cs-right">
+        <span class="cs-dates">Jan 2022 – Feb 2024</span>
+        <div class="cs-toggle">+</div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-divider"></div>
+
+      <div class="cs-visual-wrap">
+        <div class="visual-context">
+          <div class="visual-context-title">Product Surface I Managed</div>
+          <div class="visual-context-text">
+            I managed the UX design program for the <strong style="color:var(--white)">Amazon Prime membership customer journey</strong> — from acquisition and trial signup through benefits discovery, onboarding, and retention. This spanned the web and mobile app touchpoints where millions of members interact with Prime every day. My program management work included building the intake and roadmap prioritization framework that sequenced 15+ concurrent design programs, rolling out Asana across the UX org, and running quarterly executive reviews of the Prime UX portfolio.
+          </div>
+          <div class="visual-context-tags">
+            <span class="v-tag">Prime Signup & Onboarding</span><span class="v-tag">Benefits Discovery UX</span>
+            <span class="v-tag">Retention & Renewal Flow</span><span class="v-tag b">Intake Framework</span>
+            <span class="v-tag b">Roadmap Prioritization</span><span class="v-tag b">Asana Rollout</span>
+          </div>
+        </div>
+
+        <!-- Amazon: styled design specs view showing the Prime UX journey map -->
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots-row">
+              <div class="browser-dot" style="background:#ff5f57"></div>
+              <div class="browser-dot" style="background:#febc2e"></div>
+              <div class="browser-dot" style="background:#28c840"></div>
+            </div>
+            <div class="browser-urlbar">
+              <span class="browser-lock">🔒</span>
+              web.archive.org · amazon.com/amazonprime — Archived April 8, 2022
+            </div>
+          </div>
+          <div class="wayback-iframe-wrap">
+            <iframe
+              src="https://web.archive.org/web/20220408002217/https://www.amazon.com/amazonprime"
+              title="Amazon Prime page — archived April 2022"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+            ></iframe>
+          </div>
+          <div class="wayback-note">📼 <span>Wayback Machine archive</span> · amazon.com/amazonprime captured April 8, 2022 — the exact Prime membership page I managed UX design programs for (Jan 2022–Feb 2024)</div>
+        </div>
+        <p class="visual-caption">Source: web.archive.org/web/20220408002217/amazon.com/amazonprime — real archived snapshot from during my tenure</p>
+      </div>
+
+      <div class="cs-grid">
+        <div>
+          <p class="cs-block-label">The Problem</p>
+          <p class="cs-block-text">The Prime membership UX team managed 15+ concurrent programs across the signup, onboarding, and retention journey with no formal intake process or shared roadmap. Work arrived informally, priorities shifted without documentation, and design capacity was constantly over-committed with limited executive visibility.</p>
+        </div>
+        <div>
+          <p class="cs-block-label">My Approach</p>
+          <p class="cs-block-text">I focused on two systemic problems: how work entered the team (intake) and how it got sequenced (roadmap prioritization). Building structured processes for both gave UX leadership a defensible way to evaluate requests, balance capacity, and align design to product priorities rather than reacting to whoever was loudest.</p>
+        </div>
+        <div class="cs-full">
+          <p class="cs-block-label">Framework & Process</p>
+          <div class="cs-steps">
+            <div class="cs-step"><span class="cs-step-num">1</span><div class="cs-step-content"><div class="cs-step-title">Intake Process Design</div>Built a structured intake form and triage workflow capturing scope, priority signal, and resourcing needs upfront. Created a weekly intake review with design leads to evaluate and queue new requests consistently.</div></div>
+            <div class="cs-step"><span class="cs-step-num">2</span><div class="cs-step-content"><div class="cs-step-title">Roadmap Prioritization Framework</div>Developed a prioritization model weighing customer impact, business priority, and team capacity — giving leadership a structured view of the portfolio and a clear rationale for sequencing decisions.</div></div>
+            <div class="cs-step"><span class="cs-step-num">3</span><div class="cs-step-content"><div class="cs-step-title">Asana Rollout</div>Replaced scattered tracking with Asana — program templates, milestone views, and a portfolio dashboard giving the whole org consistent visibility into Prime UX work.</div></div>
+            <div class="cs-step"><span class="cs-step-num">4</span><div class="cs-step-content"><div class="cs-step-title">Executive QBR Cadence</div>Established quarterly business reviews for design leadership, synthesizing portfolio health, capacity trends, and risk signals across the Prime UX program.</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Stakeholder Challenges</p>
+          <div class="challenge-list">
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Aligning multiple product teams on a single shared prioritization model when each had their own roadmap pressure</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Getting product and engineering partners to route requests through the intake process rather than going directly to designers</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Driving Asana adoption across a team that had built workarounds in familiar tools</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Outcomes</p>
+          <div class="cs-outcomes">
+            <div class="outcome-card"><span class="outcome-num">40%</span><span class="outcome-desc">Reduction in time from request to project kickoff</span></div>
+            <div class="outcome-card"><span class="outcome-num">30%</span><span class="outcome-desc">Improvement in on-time delivery rate</span></div>
+            <div class="outcome-card"><span class="outcome-num">15+</span><span class="outcome-desc">Programs in a single portfolio view</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════
+       03 · APPLE
+  ═══════════════════════════════════ -->
+  <div class="case-study reveal" id="cs-apple">
+    <div class="cs-header" onclick="toggleCS('cs-apple')">
+      <span class="cs-num">03</span>
+      <div class="cs-meta">
+        <span class="cs-company">Apple</span>
+        <span class="cs-tagline">Digital Product Experiences · Design-to-Engineering Handoff · Production Operations</span>
+      </div>
+      <div class="cs-right">
+        <span class="cs-dates">Oct 2018 – Dec 2020</span>
+        <div class="cs-toggle">+</div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-divider"></div>
+      <div class="visual-context">
+        <div class="visual-context-title">Product Surface I Managed</div>
+        <div class="visual-context-text">
+          As Lead Producer, I managed production operations for Apple's digital product experiences at apple.com — the high-visibility pages that introduce and sell iPhone, Mac, iPad, and Apple Watch. My work focused on standardizing how design files, specs, and annotations moved from UX to engineering, building structured handoff reviews before each build, and coordinating cross-channel delivery across web, retail, and marketing.
+        </div>
+        <div class="visual-context-tags">
+          <span class="v-tag">Apple.com Product Pages</span>
+          <span class="v-tag">iPhone Launch UX</span>
+          <span class="v-tag b">Design-Eng Handoff</span>
+          <span class="v-tag b">File Delivery Standards</span>
+          <span class="v-tag b">Capacity Planning</span>
+          <span class="v-tag">Cross-Channel Delivery</span>
+        </div>
+      </div>
+      <div class="cs-grid">
+        <div>
+          <p class="cs-block-label">The Problem</p>
+          <p class="cs-block-text">In a high-volume production environment managing multiple simultaneous digital product launches, the handoff between design and engineering was a persistent source of rework. Files arrived without clear specs, annotation standards were inconsistent, and engineers frequently circled back to designers for clarification — creating delays before high-visibility launch dates.</p>
+        </div>
+        <div>
+          <p class="cs-block-label">My Approach</p>
+          <p class="cs-block-text">I audited recent handoffs, cataloguing the most common failure points. Most problems traced back to no standard for what a complete design file looked like, no structured handoff review, and unclear QA ownership. I addressed each with a concrete, lightweight process change that didn't slow designers down.</p>
+        </div>
+        <div class="cs-full">
+          <p class="cs-block-label">Framework & Process</p>
+          <div class="cs-steps">
+            <div class="cs-step"><span class="cs-step-num">1</span><div class="cs-step-content"><div class="cs-step-title">File Delivery Standards</div>Defined what a complete, handoff-ready design file looked like — layer naming, component organization, required assets. Gave design teams a clear checklist before anything moved to engineering.</div></div>
+            <div class="cs-step"><span class="cs-step-num">2</span><div class="cs-step-content"><div class="cs-step-title">Annotation & Spec Requirements</div>Standardized how designs were annotated — interactions, edge cases, responsive breakpoints — so engineers had the context they needed without circling back.</div></div>
+            <div class="cs-step"><span class="cs-step-num">3</span><div class="cs-step-content"><div class="cs-step-title">Structured Handoff Reviews</div>Introduced a structured review between design and engineering before every build start — surfacing questions early, confirming scope, and aligning on implementation priorities.</div></div>
+            <div class="cs-step"><span class="cs-step-num">4</span><div class="cs-step-content"><div class="cs-step-title">Capacity Planning Integration</div>Partnered with design directors to build team-level capacity plans accounting for handoff overhead — giving resource planning a more accurate picture of design-to-launch timelines.</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Stakeholder Challenges</p>
+          <div class="challenge-list">
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Convincing designers that documentation standards would save time, not add it — required showing concrete examples of rework caused by unclear files</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Getting engineering leads to commit time for structured handoff reviews in an already compressed launch schedule</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Coordinating consistent execution across design, marketing, and retail on simultaneous product launches</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Outcomes</p>
+          <div class="cs-outcomes">
+            <div class="outcome-card"><span class="outcome-num">↓</span><span class="outcome-desc">Measurable reduction in mid-build design clarifications and rework</span></div>
+            <div class="outcome-card"><span class="outcome-num">↑</span><span class="outcome-desc">Improved design-engineering trust and build-start confidence</span></div>
+            <div class="outcome-card"><span class="outcome-num">✓</span><span class="outcome-desc">Handoff standards adopted across all active production programs</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       04 · WELLS FARGO
+  ═══════════════════════════════════ -->
+  <div class="case-study reveal" id="cs-wf">
+    <div class="cs-header" onclick="toggleCS('cs-wf')">
+      <span class="cs-num">04</span>
+      <div class="cs-meta">
+        <span class="cs-company">Wells Fargo</span>
+        <span class="cs-tagline">Digital Banking Website Design · Handoff Process · Compliance Alignment</span>
+      </div>
+      <div class="cs-right">
+        <span class="cs-dates">Dec 2020 – Dec 2021</span>
+        <div class="cs-toggle">+</div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-divider"></div>
+      <div class="visual-context">
+        <div class="visual-context-title">Product Surface I Managed</div>
+        <div class="visual-context-text">
+          I managed the UX design program for Wells Fargo's digital banking website — the online account management dashboard, financial product pages, and banking tool surfaces that served millions of customers. My program management work covered the full design-to-engineering workflow for these regulated surfaces, including building Jira and Confluence tracking infrastructure, standardizing design handoff using Figma file protocols, and facilitating cross-functional alignment sessions with legal and compliance teams to prevent late-stage redesigns.
+        </div>
+        <div class="visual-context-tags">
+          <span class="v-tag">Online Banking Dashboard</span>
+          <span class="v-tag">Account Management UX</span>
+          <span class="v-tag">Financial Product Pages</span>
+          <span class="v-tag b">Jira & Confluence Build</span>
+          <span class="v-tag b">Figma Handoff Standards</span>
+          <span class="v-tag b">Legal & Compliance Coordination</span>
+        </div>
+      </div>
+
+      <div class="cs-visual-wrap">
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots-row">
+              <div class="browser-dot" style="background:#ff5f57"></div>
+              <div class="browser-dot" style="background:#febc2e"></div>
+              <div class="browser-dot" style="background:#28c840"></div>
+            </div>
+            <div class="browser-urlbar">
+              <span class="browser-lock">🔒</span>
+              web.archive.org · financial.wellsfargo.com — Archived July 1, 2022
+            </div>
+          </div>
+          <div class="wayback-iframe-wrap">
+            <iframe
+              src="https://web.archive.org/web/20220701111203/https://financial.wellsfargo.com/"
+              title="Wells Fargo digital banking — archived July 2022"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+            ></iframe>
+          </div>
+          <div class="wayback-note">📼 <span>Wayback Machine archive</span> · financial.wellsfargo.com captured July 1, 2022 — the digital banking surface I managed UX design programs for (Dec 2020–Dec 2021)</div>
+        </div>
+        <p class="visual-caption">Source: web.archive.org/web/20220701111203/financial.wellsfargo.com — real archived snapshot of the Wells Fargo digital banking site</p>
+      </div>
+
+      <div class="cs-grid">
+        <div>
+          <p class="cs-block-label">The Problem</p>
+          <p class="cs-block-text">Managing website design programs at a large financial institution meant every UX decision had to hold up against legal, compliance, and accessibility review. The design-to-engineering handoff was a persistent weak point, with back-and-forth between teams slowing build timelines and creating inconsistency in what actually shipped.</p>
+        </div>
+        <div>
+          <p class="cs-block-label">My Approach</p>
+          <p class="cs-block-text">I focused on two things: building tracking infrastructure for portfolio visibility, and improving the handoff process so design work moved cleanly into build. Both required earning trust from non-design stakeholders — legal and compliance — who had real authority over what could ship.</p>
+        </div>
+        <div class="cs-full">
+          <p class="cs-block-label">Framework & Process</p>
+          <div class="cs-steps">
+            <div class="cs-step"><span class="cs-step-num">1</span><div class="cs-step-content"><div class="cs-step-title">Jira & Confluence Infrastructure</div>Built a Jira tracking system and Confluence documentation hub giving design and cross-functional partners visibility into timelines, dependencies, and deliverable status across all active website programs.</div></div>
+            <div class="cs-step"><span class="cs-step-num">2</span><div class="cs-step-content"><div class="cs-step-title">Design-to-Engineering Handoff</div>Defined Figma file organization standards, annotation requirements, and a pre-handoff checklist — reducing the most common causes of back-and-forth and establishing a formal handoff review before files moved to build.</div></div>
+            <div class="cs-step"><span class="cs-step-num">3</span><div class="cs-step-content"><div class="cs-step-title">Compliance Alignment Cadence</div>Facilitated regular alignment sessions with legal, compliance, and product to address UX constraints early — preventing late-stage redesigns caused by regulatory feedback arriving after work was nearly complete.</div></div>
+            <div class="cs-step"><span class="cs-step-num">4</span><div class="cs-step-content"><div class="cs-step-title">Executive Reporting</div>Prepared structured executive updates on program status, surfacing risks and mitigation plans before issues escalated to the VP level.</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Stakeholder Challenges</p>
+          <div class="challenge-list">
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Getting legal and compliance teams to engage with the design process early enough to prevent rework</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Building credibility with a skeptical engineering team that had low expectations for design handoff quality</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Managing scope pressure when regulatory requirements forced design changes late in the delivery cycle</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Outcomes</p>
+          <div class="cs-outcomes">
+            <div class="outcome-card"><span class="outcome-num">↓</span><span class="outcome-desc">Reduced design-engineering back-and-forth post-handoff</span></div>
+            <div class="outcome-card"><span class="outcome-num">↑</span><span class="outcome-desc">Improved alignment between design, legal, and compliance</span></div>
+            <div class="outcome-card"><span class="outcome-num">✓</span><span class="outcome-desc">Tracking infrastructure adopted across the broader design org</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════
+       05 · CLOROX
+  ═══════════════════════════════════ -->
+  <div class="case-study reveal" id="cs-clorox">
+    <div class="cs-header" onclick="toggleCS('cs-clorox')">
+      <span class="cs-num">05</span>
+      <div class="cs-meta">
+        <span class="cs-company">The Clorox Company</span>
+        <span class="cs-tagline">Multi-Brand Website Portfolio · Figma + Asana Implementation · Agency Management</span>
+      </div>
+      <div class="cs-right">
+        <span class="cs-dates">Feb 2013 – Oct 2018</span>
+        <div class="cs-toggle">+</div>
+      </div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-divider"></div>
+
+      <div class="cs-visual-wrap">
+        <div class="visual-context">
+          <div class="visual-context-title">Product Surface I Managed</div>
+          <div class="visual-context-text">
+            I managed the digital project portfolio for <strong style="color:var(--white)">The Clorox Company's brand websites</strong> — including Hidden Valley Ranch, one of Clorox's flagship consumer brands. The images below are pulled directly from the live hiddenvalley.com website and represent the kind of recipe content pages and digital brand experiences I managed through full design-to-engineering delivery. My work included leading the transition to Figma for all website design, implementing Asana for project tracking across brand teams, standardizing handoff protocols, and managing the external agency partners who built these sites.
+          </div>
+          <div class="visual-context-tags">
+            <span class="v-tag">Hidden Valley Ranch Website</span><span class="v-tag">Multi-Brand Web Portfolio</span>
+            <span class="v-tag">Recipe & Content Pages</span><span class="v-tag b">Figma Implementation</span>
+            <span class="v-tag b">Asana Rollout</span><span class="v-tag b">Agency Management</span>
+          </div>
+        </div>
+
+        <!-- Real Hidden Valley images from Contentful CDN -->
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots-row">
+              <div class="browser-dot" style="background:#ff5f57"></div>
+              <div class="browser-dot" style="background:#febc2e"></div>
+              <div class="browser-dot" style="background:#28c840"></div>
+            </div>
+            <div class="browser-urlbar">
+              <span class="browser-lock">🔒</span>
+              web.archive.org · hiddenvalley.com/recipe — Archived July 25, 2012
+            </div>
+          </div>
+          <div class="wayback-iframe-wrap">
+            <iframe
+              src="https://web.archive.org/web/20120725122145/https://www.hiddenvalley.com/recipe/"
+              title="Hidden Valley Ranch recipes page — archived July 2012"
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+            ></iframe>
+          </div>
+          <div class="wayback-note">📼 <span>Wayback Machine archive</span> · hiddenvalley.com/recipe captured July 25, 2012 — the Hidden Valley Ranch website I managed web design programs for at The Clorox Company (Feb 2013–Oct 2018)</div>
+        </div>
+        <p class="visual-caption">Source: web.archive.org/web/20120725122145/hiddenvalley.com/recipe — real archived snapshot from just before my tenure began</p>
+
+
+      <div class="cs-grid">
+        <div>
+          <p class="cs-block-label">The Problem</p>
+          <p class="cs-block-text">The digital team managed a growing portfolio of website design projects across multiple brands, but operated with fragmented tools, no standardized handoff process, and heavy reliance on agency partners working in disconnected workflows. Files were passed through email, feedback lived in Slack, and project status lived in everyone's head.</p>
+        </div>
+        <div>
+          <p class="cs-block-label">My Approach</p>
+          <p class="cs-block-text">I identified tool implementation and handoff standardization as the two highest-leverage changes. Bringing in-house teams and agency partners onto the same platforms — Figma for design, Asana for project management — and defining clear handoff standards would solve the visibility and delivery consistency problems at the root.</p>
+        </div>
+        <div class="cs-full">
+          <p class="cs-block-label">Framework & Process</p>
+          <div class="cs-steps">
+            <div class="cs-step"><span class="cs-step-num">1</span><div class="cs-step-content"><div class="cs-step-title">Figma Implementation</div>Led the team's transition to Figma — defining file structure standards, component library conventions, and version control practices. Drove adoption across both in-house designers and agency partners.</div></div>
+            <div class="cs-step"><span class="cs-step-num">2</span><div class="cs-step-content"><div class="cs-step-title">Asana Rollout</div>Replaced email and spreadsheet tracking with Asana, building templates for recurring website programs and giving marketing leadership consistent visibility across all brand teams.</div></div>
+            <div class="cs-step"><span class="cs-step-num">3</span><div class="cs-step-content"><div class="cs-step-title">Website Handoff Standardization</div>Defined redline annotation standards, asset delivery requirements, and QA checkpoints for website handoffs — giving engineering complete, consistent specs with every delivery.</div></div>
+            <div class="cs-step"><span class="cs-step-num">4</span><div class="cs-step-content"><div class="cs-step-title">Agency Management Structure</div>Established a structured agency management model — scope documentation, milestone cadences, quality review checkpoints — improving consistency of output across external design and development partners.</div></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Stakeholder Challenges</p>
+          <div class="challenge-list">
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Driving Figma adoption among designers and agency partners comfortable in legacy tools</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Getting marketing leadership to commit to Asana when they preferred ad hoc status updates</span></div>
+            <div class="challenge-item"><div class="challenge-dot"></div><span>Aligning multiple external agencies — each with their own processes — to shared handoff and delivery standards</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="cs-block-label">Outcomes</p>
+          <div class="cs-outcomes">
+            <div class="outcome-card"><span class="outcome-num">✓</span><span class="outcome-desc">Figma & Asana adopted across design and agency teams</span></div>
+            <div class="outcome-card"><span class="outcome-num">↓</span><span class="outcome-desc">Fewer build errors after handoff standardization</span></div>
+            <div class="outcome-card"><span class="outcome-num">↑</span><span class="outcome-desc">Improved delivery consistency across 6+ brand teams</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="contact-cta reveal">Let's build something<br><em>worth managing.</em></h2>
+  <p class="contact-sub reveal">Open to new opportunities. Most interested in roles where the program management function is still being built — the messier the starting point, the better.</p>
+  <a href="mailto:chrystelcsu@yahoo.com" class="contact-email reveal">chrystelcsu@yahoo.com</a>
+</section>
+
+<footer>
+  <span class="footer-name">Chrystel Butler — Program Manager Portfolio</span>
+  <span class="footer-note">© 2025 · Product images shown are from publicly accessible company websites</span>
+</footer>
+
+<script>
+function toggleCS(id){
+  const el=document.getElementById(id);
+  const isOpen=el.classList.contains('open');
+  document.querySelectorAll('.case-study').forEach(cs=>cs.classList.remove('open'));
+  if(!isOpen) el.classList.add('open');
+}
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target);}
+  });
+},{threshold:.06,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.getElementById('cs-airbnb').classList.add('open');
+</script>
+</body>
+</html>
